@@ -17,13 +17,17 @@ and [Semantic Versioning](https://semver.org/).
 - **Real Linux support** in `lan-recon.sh` — the probe host's OS is auto-detected and
   the correct tools are used per-OS (`ip`/`arp` · `avahi-browse` · `nmblookup` on
   Linux). CI smoke now runs on ubuntu + macOS.
-- A sanitized **sample client report** (`examples/sample-report.md`).
+- A **synthetic sample report** (`examples/sample-report.md`).
 
 ### Changed
 - **`lan-recon.sh` is much faster and more correct on the `--jump` path** — bundles
   each host's probes into one SSH call (was 6) with a parallel port scan and batched
   host concurrency; MAC-vendor lookups are deduped by OUI and throttled (no more
   api.macvendors.com rate-limit errors leaking into the inventory).
+- **Sample inventory replaced with a new synthetic example network**
+  (`examples/sample-inventory.md`), shared with the sample report — RFC 5737
+  documentation addresses and placeholder names throughout; the README and
+  landing-page tables are excerpts of it.
 
 ### Fixed
 - `--jump` runs previously probed only the first host — `ssh` inside the read loop
@@ -47,6 +51,6 @@ and [Semantic Versioning](https://semver.org/).
 - **Templates** — engagement authorization, assessment report, findings register,
   remediation checklist.
 - **Research knowledge base** — the SOHO/SMB vulnerability classes that matter.
-- **Sample inventory** — a sanitized example of the tool's output.
+- **Sample inventory** — an example of the tool's output.
 - CI (ShellCheck + syntax + authorization-gate smoke), MIT license, security &
   contributing guidance.

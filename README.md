@@ -82,11 +82,11 @@ $ ./lan-recon.sh --subnet 192.168.1.0/24 --jump user@onsite-box
 
 | IP | Device | Vendor | Open ports | Name | Band |
 |---|---|---|---|---|---|
-| 192.0.2.1 | Router / gateway | (router vendor) | 53 (DNS) | — | 🟢 VERIFIED |
-| 192.0.2.20 | Windows workstation | Dell | 135, 139, 445 | `WS-01` | 🟢 VERIFIED |
-| 192.0.2.31 | Network printer | HP | 80, 443, 515, 631, 9100 | `PRN-…` | 🟢 VERIFIED |
-| 192.0.2.44 | IoT / smart-home | Samsung | none (cloud-tethered) | — | 🟡 INFERRED |
-| 192.0.2.77 | **Unidentifiable device** | (withheld OUI) | none (all closed) | — | ⚪ UNKNOWN |
+| 198.51.100.1 | Router / Wi-Fi gateway | (gateway vendor) | 53 (DNS), 443 | — | 🟢 VERIFIED |
+| 198.51.100.21 | Windows workstation | Intel | 135, 139, 445 | `EXAMPLE-PC01` | 🟢 VERIFIED |
+| 198.51.100.40 | Network printer | (printer vendor) | 80, 443, 631, 9100 | `PRN-01` | 🟢 VERIFIED |
+| 198.51.100.61 | IP camera | (camera vendor) | 80, 554 (RTSP) | — | 🟡 INFERRED |
+| 198.51.100.90 | **Unidentifiable device** | (private OUI) | none (all closed) | — | ⚪ UNKNOWN |
 
 ---
 
@@ -227,7 +227,7 @@ lan-recon/
 ├── methodology/      # the four-phase assessment methodology + honesty-banding
 ├── templates/        # authorization · report · findings register · remediation
 ├── research/         # SOHO/SMB vulnerability-class knowledge base
-├── examples/         # a sanitized sample inventory + sample client report
+├── examples/         # a synthetic sample inventory + synthetic sample report
 └── AUTHORIZATION.md  # the rules-of-engagement doctrine
 ```
 

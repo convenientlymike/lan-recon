@@ -1,38 +1,42 @@
 # Sample inventory (synthetic)
 
 > A **fabricated** example inventory showing what `lan-recon.sh` produces, so you can
-> see the output quality before running it. All IPs are in the RFC 5737
-> documentation range (`192.0.2.0/24`, `198.51.100.0/24`) and all device names are
-> generic — this is not a real network.
+> see the output quality before running it. The network was invented for this
+> example: every IP is in the RFC 5737 documentation range (`198.51.100.0/24`), every
+> device name is a placeholder, and vendors are either common NIC makers or generic
+> labels — this is not a real network.
 
-# LAN Inventory — 192.0.2.0/24
+# LAN Inventory — 198.51.100.0/24
 
-- **Assessed:** 2026-01-01 (example)
+- **Assessed:** 2026-02-10 (example)
 - **Probe source:** on-site jump host
-- **Live hosts:** 12
+- **Live hosts:** 14
 - **Method:** read-only (ping · ARP · TCP connect-probe · banner · mDNS · OUI)
 
 ## Inventory (evidence-graded)
 
 | IP | Device | Vendor (OUI) | Open ports / services | Name | Band |
 |---|---|---|---|---|---|
-| 192.0.2.1 | Router / gateway | (router vendor) | 53 (DNS resolver) | — | 🟢 VERIFIED |
-| 192.0.2.10 | Linux server | Supermicro | 22 (OpenSSH 9.6), 443 (nginx) | `srv-01` | 🟢 VERIFIED |
-| 192.0.2.20 | Windows workstation | Dell | 135, 139, **445 (SMB)**, 5357 | `WS-01` (WORKGROUP) | 🟢 VERIFIED |
-| 192.0.2.21 | Windows workstation | Intel | 5357 (WSDAPI) | — | 🟢 VERIFIED |
-| 192.0.2.31 | Network printer / MFP | HP | 80, 443, 515, 631, **9100** | `PRN-A` | 🟢 VERIFIED |
-| 192.0.2.40 | macOS host | Apple | 22 (SSH), `_rfb` (Screen Sharing) | `mac-studio` | 🟢 VERIFIED |
-| 192.0.2.50 | Streaming media player | Amazon | 8009 (Cast), 55442 | — | 🟢 VERIFIED |
-| 192.0.2.55 | Cast receiver | (Cast ODM) | 8009 (Cast) | — | 🟢 VERIFIED |
-| 192.0.2.60 | IoT / smart-home | Samsung | none (cloud-tethered) | — | 🟡 INFERRED |
-| 192.0.2.61 | IoT camera / doorbell | (camera vendor) | none (cloud-tethered) | — | 🟡 INFERRED |
-| 192.0.2.70 | Mobile (randomized MAC) | — (local MAC) | none (filtered) | — | 🟡 INFERRED |
-| 192.0.2.77 | **Unidentifiable device** | (withheld OUI) | none (TTL 255, all closed) | — | ⚪ UNKNOWN |
+| 198.51.100.1 | Router / Wi-Fi gateway | (gateway vendor) | 53 (DNS resolver), 443 (admin UI) | — | 🟢 VERIFIED |
+| 198.51.100.10 | NAS / file server | (NAS vendor) | 139, **445 (SMB)**, 443 (admin UI) | `EXAMPLE-NAS` | 🟢 VERIFIED |
+| 198.51.100.21 | Windows workstation | Intel | 135, 139, **445 (SMB)** | `EXAMPLE-PC01` | 🟢 VERIFIED |
+| 198.51.100.22 | Windows workstation | Intel | 135, 139, 445 | `EXAMPLE-PC02` | 🟢 VERIFIED |
+| 198.51.100.23 | Windows workstation | Intel | 135, 139, 445, **3389 (RDP)** | `EXAMPLE-PC03` | 🟢 VERIFIED |
+| 198.51.100.24 | Windows PC (firewalled) | Intel | none (filtered, TTL 128) | — | 🟡 INFERRED |
+| 198.51.100.30 | macOS host | Apple | none open; mDNS `_companion-link` | `example-mac` | 🟢 VERIFIED |
+| 198.51.100.40 | Network printer / MFP | (printer vendor) | 80, 443, 631, **9100** | `PRN-01` | 🟢 VERIFIED |
+| 198.51.100.51 | VoIP desk phone | (phone vendor) | 80 (web UI), 5060 (SIP) | — | 🟢 VERIFIED |
+| 198.51.100.52 | VoIP desk phone | (phone vendor) | 80 (web UI), 5060 (SIP) | — | 🟢 VERIFIED |
+| 198.51.100.60 | Smart TV / Cast receiver | (TV vendor) | 8009 (Cast) | — | 🟡 INFERRED |
+| 198.51.100.61 | IP camera | (camera vendor) | 80, 554 (RTSP) | — | 🟡 INFERRED |
+| 198.51.100.62 | Smart thermostat | (thermostat vendor) | none (cloud-tethered) | — | 🟡 INFERRED |
+| 198.51.100.90 | **Unidentifiable device** | (private OUI) | none (TTL 64, all closed) | — | ⚪ UNKNOWN |
 
-**Overall confidence:** 8 / 12 VERIFIED (a banner, mDNS advertisement, or NetBIOS
-name pinned them). The 3 INFERRED hosts are pinned by MAC vendor + closed-behavior
-signature only. `192.0.2.77` is genuinely UNKNOWN — live, but a withheld OUI and a
-fully-closed surface leave no way to identify it from the wire.
+**Overall confidence:** 9 / 14 VERIFIED (a banner, an mDNS advertisement, or a
+NetBIOS name pinned them). The 4 INFERRED hosts rest on indirect signal only — MAC
+vendor, TTL, or a port pattern with no confirming banner. `198.51.100.90` is genuinely
+UNKNOWN — live, but a private OUI and a fully-closed surface leave no way to identify
+it from the wire.
 
 ## How to read this
 
@@ -47,3 +51,5 @@ fully-closed surface leave no way to identify it from the wire.
 This raw inventory is the *working record*. In a client engagement it's promoted to
 a report (see [`../templates/assessment-report.md`](../templates/assessment-report.md))
 with each device's exposure assessed and ranked by business risk.
+[`sample-report.md`](sample-report.md) carries this same synthetic network through to
+that report.
