@@ -46,8 +46,8 @@ A right-sized report (3–5 pages for a micro engagement, more for larger) with:
 ## Writing findings well
 
 - **Lead with impact, not mechanism.** "An unknown always-on device is on the same
-  network as your accounting PC and we can't identify it" beats "Host at .46 has a
-  Private OUI and TTL 255."
+  network as your accounting PC and we can't identify it" beats "Host at .90 has a
+  Private OUI and TTL 64."
 - **Be honest about severity.** Don't inflate an Info finding to Medium to pad the
   report. Credibility is the asset. An owner who catches one inflated finding
   distrusts all of them.
